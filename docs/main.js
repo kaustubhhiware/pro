@@ -1,4 +1,5 @@
 const SITE = JSON.parse(document.getElementById('site-data').textContent);
+const { sprites, volume, pitchVariation, keyReleaseMs, map: SOUND_MAP, toggle: TOGGLE, whoop: WHOOP } = SITE.sound;
 
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)');
 const GLITCH_DURATION_MS = 1500;
@@ -7,6 +8,13 @@ const NAV_HIDE_AFTER_PX = 120;
 const REVEAL_STAGGER_MAX = 6;
 const ANALYTICS_IDLE_TIMEOUT_MS = 5000;
 const ANALYTICS_FALLBACK_DELAY_MS = 2000;
+const SOUND_PATH = '/sounds';
+const SOUND_MUTE_KEY = 'sfx-muted';
+const SOUND_TOGGLE_SELECTOR = '#sound-toggle';
+const SOUND_ON_ICON = '🔊';
+const SOUND_OFF_ICON = '🔇';
+const SOUND_UNLOCK_EVENTS = ['pointermove', 'pointerdown', 'touchstart', 'keydown'];
+const SILENCE = 0.0001;
 const GLITCH_SELECTOR = '.glitch';
 const FIRST_ROW_CLASS = 'row--first';
 const THEME_COLOR_SELECTOR = 'meta[name="theme-color"]';
@@ -144,6 +152,128 @@ window.addEventListener('scroll', () => {
     ticking = false;
   });
 }, { passive: true });
+
+/* Sounds: clicks from the MIT button-sounds library (Josh Comeau), a synthesized whoop for the nav scroll */
+const sfx = (() => {
+  const buffers = new Map();
+  let ctx = null;
+  let noise = null;
+  const isMuted = () => localStorage.getItem(SOUND_MUTE_KEY) === '1';
+  const pick = (items) => items[Math.floor(Math.random() * items.length)];
+  const load = (name) => {
+    if (!buffers.has(name)) {
+      buffers.set(name, fetch(`${SOUND_PATH}/${name}.mp3`)
+        .then((response) => response.arrayBuffer())
+        .then((data) => ctx.decodeAudioData(data))
+        .catch(() => null));
+    }
+    return buffers.get(name);
+  };
+  const unlock = () => {
+    if (ctx) return;
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!Context) return;
+    ctx = new Context();
+    Object.keys(sprites).forEach(load);
+  };
+  SOUND_UNLOCK_EVENTS.forEach((type) => window.addEventListener(type, unlock, { once: true, passive: true }));
+
+  const play = async (name, variant, rate = 1) => {
+    unlock();
+    if (isMuted() || !ctx) return;
+    ctx.resume?.();
+    const buffer = await load(name);
+    if (!buffer) return;
+    const sprite = sprites[name];
+    const [start, length] = sprite[pick(Object.keys(sprite).filter((id) => id.startsWith(variant)))];
+    const source = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    source.buffer = buffer;
+    source.playbackRate.value = rate * (1 + (Math.random() * 2 - 1) * pitchVariation);
+    gain.gain.value = volume;
+    source.connect(gain).connect(ctx.destination);
+    source.start(0, start / 1000, length / 1000);
+  };
+
+  const noiseBuffer = () => {
+    if (!noise) {
+      noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      noise.getChannelData(0).forEach((_, i, data) => { data[i] = Math.random() * 2 - 1; });
+    }
+    return noise;
+  };
+  const swell = (param, peak, now, end) => {
+    param.setValueAtTime(SILENCE, now);
+    param.exponentialRampToValueAtTime(peak * volume, now + WHOOP.attackSeconds);
+    param.exponentialRampToValueAtTime(SILENCE, end);
+  };
+  const whoop = (rising) => {
+    unlock();
+    if (isMuted() || !ctx) return;
+    ctx.resume?.();
+    const now = ctx.currentTime;
+    const end = now + WHOOP.seconds;
+    const order = (pair) => (rising ? pair : [...pair].reverse());
+    const tone = ctx.createOscillator();
+    const toneGain = ctx.createGain();
+    const [toneFrom, toneTo] = order(WHOOP.toneHz);
+    tone.type = 'triangle';
+    tone.frequency.setValueAtTime(toneFrom, now);
+    tone.frequency.exponentialRampToValueAtTime(toneTo, end);
+    swell(toneGain.gain, WHOOP.toneGain, now, end);
+    tone.connect(toneGain).connect(ctx.destination);
+    const air = ctx.createBufferSource();
+    const filter = ctx.createBiquadFilter();
+    const airGain = ctx.createGain();
+    const [airFrom, airTo] = order(WHOOP.noiseHz);
+    air.buffer = noiseBuffer();
+    air.loop = true;
+    filter.type = 'bandpass';
+    filter.Q.value = WHOOP.noiseQ;
+    filter.frequency.setValueAtTime(airFrom, now);
+    filter.frequency.exponentialRampToValueAtTime(airTo, end);
+    swell(airGain.gain, WHOOP.noiseGain, now, end);
+    air.connect(filter).connect(airGain).connect(ctx.destination);
+    [tone, air].forEach((node) => { node.start(now); node.stop(end); });
+  };
+
+  // pointer presses play the down sample, releases the up sample. A key press plays both.
+  const wire = (element, onDown, onUp) => {
+    element.addEventListener('pointerdown', onDown);
+    if (onUp) element.addEventListener('pointerup', onUp);
+    element.addEventListener('click', (event) => {
+      if (event.detail !== 0) return;
+      onDown();
+      if (onUp) setTimeout(onUp, keyReleaseMs);
+    });
+  };
+  return { isMuted, play, whoop, wire };
+})();
+
+SOUND_MAP.forEach(({ selector, sound: name }) => {
+  document.querySelectorAll(selector).forEach((element) => sfx.wire(element, () => sfx.play(name, 'down'), () => sfx.play(name, 'up')));
+});
+document.querySelectorAll(WHOOP.selector).forEach((link) => {
+  sfx.wire(link, () => {
+    const target = document.querySelector(link.hash);
+    sfx.whoop(!target || target.getBoundingClientRect().top >= 0);
+  });
+});
+
+const soundButton = $(SOUND_TOGGLE_SELECTOR);
+const showSound = () => {
+  const on = !sfx.isMuted();
+  soundButton.textContent = on ? SOUND_ON_ICON : SOUND_OFF_ICON;
+  soundButton.setAttribute('aria-pressed', String(on));
+};
+soundButton.addEventListener('click', () => {
+  const turningOff = !sfx.isMuted();
+  if (turningOff) sfx.play(TOGGLE.sound, 'down', TOGGLE.offRate);
+  localStorage.setItem(SOUND_MUTE_KEY, turningOff ? '1' : '0');
+  if (!turningOff) sfx.play(TOGGLE.sound, 'down');
+  showSound();
+});
+showSound();
 
 /* Analytics after load, in idle time */
 const loadAnalytics = () => {
