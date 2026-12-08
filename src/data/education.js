@@ -11,7 +11,9 @@ export const Education = [
             "Awarded Honorable Mention for contributions in Technology at Annual Gymkhana awards.",
             "Served as Maintainer for MetaKGP during my final & pre-final year: a loose collaborative association of engineers & hackers",
         ],
-        Logo: "/images/iitkgp.png",
+        Logo: "/images/iitkgp.webp",
+        LogoWidth: 240,
+        LogoHeight: 269,
     },
 ];
 

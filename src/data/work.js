@@ -7,7 +7,9 @@ export const Work = [
         Role: "Senior Software Engineer, Search / Product Data",
         Company: {
             Name: "Mercari Japan",
-            Logo: "/images/mercari.png",
+            Logo: "/images/mercari.webp",
+            LogoWidth: 240,
+            LogoHeight: 240,
             URL: "https://jp.mercari.com/",
         },
         Description: [
@@ -20,7 +22,9 @@ export const Work = [
         Role: "Software Engineer, Search",
         Company: {
             Name: "Mercari US @Tokyo",
-            Logo: "/images/mercari-us.jpeg",
+            Logo: "/images/mercari-us.webp",
+            LogoWidth: 200,
+            LogoHeight: 200,
             URL: "https://www.mercari.com/about/",
         },
         Description: [
@@ -33,7 +37,9 @@ export const Work = [
         Role: "Natural Language Processing Intern",
         Company: {
             Name: "Stride.AI, Bangalore",
-            Logo: "/images/stride.png",
+            Logo: "/images/stride.webp",
+            LogoWidth: 162,
+            LogoHeight: 200,
             URL: "https://stride.ai/",
         },
         Description: [
@@ -46,7 +52,9 @@ export const Work = [
         Role: "Software Engineer Intern",
         Company: {
             Name: "Schlumberger, Pune Technology Center",
-            Logo: "/images/schlumberger.png",
+            Logo: "/images/schlumberger.webp",
+            LogoWidth: 240,
+            LogoHeight: 240,
             URL: "https://companies.naukri.com/putc-jobs/jobs/?id=112&srptemp=1&jdtemp=1&qp=PUTCNAUK",
         },
         Description: [
@@ -62,7 +70,9 @@ export const Work = [
         Role: "Backend Developer Intern",
         Company: {
             Name: "Elanic, Bangalore",
-            Logo: "/images/elanic.png",
+            Logo: "/images/elanic.webp",
+            LogoWidth: 100,
+            LogoHeight: 100,
             URL: "https://www.crunchbase.com/organization/elanic",
         },
         Description: [],
