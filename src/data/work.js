@@ -38,7 +38,7 @@ export const Work = [
         Company: {
             Name: "Stride.AI, Bangalore",
             Logo: "/images/stride.webp",
-            LogoWidth: 162,
+            LogoWidth: 200,
             LogoHeight: 200,
             URL: "https://stride.ai/",
         },
