@@ -33,7 +33,7 @@ const SOCIALS = [
 
 export const Placard = () => {
   return (
-    <header>
+    <header className="placard">
     <div className="sidecard glitch">
     <img src={PROFILE_PIC} width={PROFILE_PIC_SIZE} height={PROFILE_PIC_SIZE} fetchpriority="high" decoding="async" className="placard-image" alt="Portrait of Kaustubh Hiware"/>
 
