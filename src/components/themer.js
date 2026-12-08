@@ -1,61 +1,74 @@
 import React from "react";
 import './themer.css';
-import { Row, Tooltip, OverlayTrigger } from 'react-bootstrap';
+import Tooltip from './tooltip';
 import changeTheme from './../utils/changeTheme.js';
 import circularIncrement from './../utils/utils.js';
-import { PowerGlitch } from 'powerglitch'
 
 import {Themes, ThemeDefault} from '../data/_themes';
 
-export function ToggleThemesWrapper() {
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+const GLITCH_DURATION_MS = 1500;
+const THEME_SWITCH_DELAY_MS = 1000;
+
+let currentIndex = ThemeDefault;
+
+const nextIndex = () => circularIncrement(currentIndex, Themes.length);
+
+// apply the current theme to the DOM parts React does not own
+export function SyncTheme() {
+  changeTheme(Themes[currentIndex], Themes[nextIndex()]);
+}
+
+export function ToggleThemes() {
+  currentIndex = nextIndex();
+  SyncTheme();
+}
+
+export async function ToggleThemesWrapper() {
+  if (window.matchMedia(REDUCED_MOTION_QUERY).matches) {
+    ToggleThemes();
+    return;
+  }
+
   try {
-    PowerGlitch.glitch('.glitch', {
+    const { PowerGlitch } = await import('powerglitch');
+    const { containers } = PowerGlitch.glitch('.glitch', {
       playMode: 'always',
       timing: {
-        duration: 1500,
+        duration: GLITCH_DURATION_MS,
         iterations: 1,
       }
-    })
+    });
+    // clones are visual only: hide them from screen readers and remove duplicate ids
+    containers.forEach((container) => {
+      [...container.firstElementChild.children].slice(1).forEach((clone) => {
+        clone.setAttribute('aria-hidden', 'true');
+        clone.inert = true;
+        clone.removeAttribute('id');
+        clone.querySelectorAll('[id]').forEach((node) => node.removeAttribute('id'));
+      });
+    });
   } catch(error) {
     console.log(error);
   }
 
-  setTimeout(ToggleThemes, 1000)
+  setTimeout(ToggleThemes, THEME_SWITCH_DELAY_MS)
 }
-
-export function ToggleThemes() {
-  let index = window.getComputedStyle(document.documentElement).getPropertyValue('--theme-index');
-  
-  index = index - "0" || 0;
-  index = circularIncrement(index, Themes.length);
-  let next_index = circularIncrement(index, Themes.length);
-  changeTheme(Themes[index], Themes[next_index])
-
-  document.documentElement.style.setProperty('--theme-index', (index).toString());
-}
-
-const renderTooltip = (props) => (
-  <Tooltip id="theme-tooltip" {...props}>
-    Easter egg! (2/3)
-  </Tooltip>
-);
 
 export const Themer = () => {
-  
+  const next = Themes[circularIncrement(ThemeDefault, Themes.length)];
+
   return (
-    <Row className="themer-row">
-        <OverlayTrigger
-        placement="left"
-        delay={{ show: 250, hide: 400 }}
-        overlay={renderTooltip}>
-          <button id="themer" onClick={ToggleThemesWrapper}>
-            <span role="img" aria-label="theme-switcher" id="themoji">
-              {Themes[circularIncrement(parseInt(ThemeDefault), Themes.length)].Emoji}
-            </span>
-          </button>
-        </OverlayTrigger>
-    </Row>
-    );
-  };
+    <div className="themer-row">
+      <Tooltip text="Easter egg! (2/3)" placement="left">
+        <button id="themer" data-theme={next.Name} aria-label="Switch theme" onClick={ToggleThemesWrapper}>
+          <span role="img" aria-hidden="true" id="themoji">
+            {next.Emoji}
+          </span>
+        </button>
+      </Tooltip>
+    </div>
+  );
+};
 
 export default Themer;

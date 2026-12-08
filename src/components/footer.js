@@ -1,16 +1,10 @@
 import React from "react";
 import './footer.css';
 
-import { Tooltip, OverlayTrigger } from 'react-bootstrap';
+import Tooltip from './tooltip';
 import { FaHeart} from 'react-icons/fa';
 
 import Bio from '../data/bio';
-
-const renderTooltip = (props) => (
-  <Tooltip id="theme-tooltip" {...props}>
-    Easter egg! (3/5)
-  </Tooltip>
-);
 
 export class Footer extends React.Component {
   years() {
@@ -28,17 +22,14 @@ export class Footer extends React.Component {
 
   render() {
     return (
-      <div className="footer">
+      <footer className="footer">
         Made with &nbsp;
-        <OverlayTrigger
-        placement="top"
-        delay={{ show: 250, hide: 400 }}
-        overlay={renderTooltip}>
-          <a className="love" href="https://youtu.be/dQw4w9WgXcQ"
+        <Tooltip text="Easter egg! (3/5)">
+          <a className="love" href="https://youtu.be/dQw4w9WgXcQ" aria-label="Love"
             target="_blank" rel="noopener noreferrer">
-              <FaHeart />
+              <FaHeart aria-hidden="true" />
           </a>
-        </OverlayTrigger>
+        </Tooltip>
 
         &nbsp; by &nbsp;
         <a href="https://kaustubhhiware.in" className="plain-jane"
@@ -51,7 +42,7 @@ export class Footer extends React.Component {
           target="_blank" rel="noopener noreferrer">
           | Background
         </a>
-      </div>
+      </footer>
     );
   };
 };

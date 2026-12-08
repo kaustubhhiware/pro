@@ -3,41 +3,28 @@
 }
 
 .contain {
-  font-size: calc(10px + 2vmin);
+  font-size: var(--fs-base);
   color: white;
-
-  padding-left: 0 !important;
-  padding-right: 0 !important;
-}
-
-.preloader {
-  width: 100%;
 }
 
 #superset {
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: cover;
-  background-attachment: fixed;
-  background-image: var(--background-image);
-
   min-height: 100vh;
-  margin: 0;
+  min-height: 100svh;
 
-  padding-top: 10vh;
-  padding-left: 0;
-  padding-bottom: 2vh; /* appears above footer */
+  padding: var(--page-top) var(--page-side) 1rem;
   text-align: initial;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 @media (min-width: 1280px) {
   #superset {
-    padding-left: 20vh;
-    padding-right: 10vh;
+    padding-left: var(--page-side-start);
+    padding-right: var(--page-side-end);
 
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+    column-gap: 2rem;
   }
 }
 
@@ -60,23 +47,16 @@
   }
 }
 
-/* Themes - name must match - only include background images here */
-.spring {
-  --background-image: url('./images/sakura.jpg');
-}
-
-.summer {
-  --background-image: url('./images/beach.jpeg');
-}
-
-.fall {
-  --background-image: url('./images/arashiyama.jpg');
-}
-
-.winter {
-  --background-image: url('./images/Waves.jpg');
-}
-
 :root {
-  --left-padding: 4vh;
+  --fs-base: clamp(1rem, 0.9rem + 0.35vw, 1.125rem);
+  --page-top: 3rem;
+  --page-side: 1rem;
+  --page-side-start: clamp(3rem, 9vw, 12rem);
+  --page-side-end: clamp(2rem, 5vw, 6rem);
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --page-top: 5rem;
+  }
 }

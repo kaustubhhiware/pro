@@ -1,14 +1,16 @@
 import React from "react";
 import './placard.css';
-import { Col, Tooltip, OverlayTrigger } from 'react-bootstrap';
+import Tooltip from './tooltip';
 import circularIncrement from './../utils/utils.js';
 import changeLang from  './../utils/changeLang.js';
 
 import {Bio, LangDefault} from '../data/bio';
-import profilePic from './../images/kaustubh.png';
 import { FaGithub, /*FaInstagram,*/ FaLinkedinIn, FaTwitter } from 'react-icons/fa';
 import { SiGooglescholar } from "react-icons/si";
 import { IoMail } from "react-icons/io5";
+
+const PROFILE_PIC = `${process.env.PUBLIC_URL}/images/profile.webp`;
+const PROFILE_PIC_SIZE = 500;
 
 export function ToggleLang() {
   let index = window.getComputedStyle(document.documentElement).getPropertyValue('--lang-index');
@@ -21,35 +23,31 @@ export function ToggleLang() {
   document.documentElement.style.setProperty('--lang-index', (index).toString());
 }
 
-const renderTooltip = (props) => (
-  <Tooltip id="lang-tooltip" {...props}>
-    Easter egg! (1/3)
-  </Tooltip>
-);
+const SOCIALS = [
+  { label: 'Twitter', href: Bio.URLs.Twitter, Icon: FaTwitter },
+  { label: 'LinkedIn', href: Bio.URLs.LinkedIn, Icon: FaLinkedinIn },
+  { label: 'GitHub', href: Bio.URLs.Github, Icon: FaGithub },
+  { label: 'Google Scholar', href: Bio.URLs.GoogleScholar, Icon: SiGooglescholar },
+  { label: 'Email', href: "mailto:" + Bio.URLs.Email, Icon: IoMail, sameTab: true },
+];
 
 export const Placard = () => {
-  
   return (
-    <Col lg={12} xl={3}>
+    <header>
     <div className="sidecard glitch">
-    <img src={profilePic} className="placard-image" alt="Profile"/>
-    
-    <div className="placard-title">
-      <span role="img" aria-label="lang-switcher" id="lang-name-text">
-        {Bio.Name[LangDefault].Name}
-      </span>
-      
-      <span>&nbsp;&nbsp;</span>
-      <OverlayTrigger
-        placement="bottom"
-        delay={{ show: 150, hide: 400 }}
-        overlay={renderTooltip}>
-        <button id="lang-switcher" onClick={ToggleLang}>
-          <span role="img" aria-label="lang-switcher" id="next-lang-emoji">
+    <img src={PROFILE_PIC} width={PROFILE_PIC_SIZE} height={PROFILE_PIC_SIZE} fetchpriority="high" decoding="async" className="placard-image" alt="Portrait of Kaustubh Hiware"/>
+
+    <div className="placard-heading">
+      <h1 className="placard-title">
+        <span id="lang-name-text">{Bio.Name[LangDefault].Name}</span>
+      </h1>
+      <Tooltip text="Easter egg! (1/3)" placement="bottom">
+        <button id="lang-switcher" aria-label="Switch name language" onClick={ToggleLang}>
+          <span aria-hidden="true" id="next-lang-emoji">
             {Bio.Name[circularIncrement(parseInt(LangDefault), Bio.Name.length)].Emoji}
           </span>
         </button>
-      </OverlayTrigger>
+      </Tooltip>
     </div>
 
     <div className="placard-role">
@@ -59,29 +57,20 @@ export const Placard = () => {
     <div className="placard-location">
       {Bio.Location}
     </div>
-    <hr className="liner" />
+    <hr />
 
     <div className="social">
-    <a href={Bio.URLs.Twitter} rel="noopener noreferrer" target="_blank">
-      <FaTwitter />
-    </a>
-    <a href={Bio.URLs.LinkedIn} rel="noopener noreferrer" target="_blank">
-      <FaLinkedinIn />
-    </a>
-    <a href={Bio.URLs.Github} rel="noopener noreferrer" target="_blank">
-      <FaGithub />
-    </a>
-    <a href={Bio.URLs.GoogleScholar} rel="noopener noreferrer" target="_blank">
-      <SiGooglescholar />
-    </a>
-    <a href={"mailto:" + Bio.URLs.Email} rel="noopener noreferrer" target="_blank">
-      <IoMail />
-    </a>
+      {SOCIALS.map(({ label, href, Icon, sameTab }) => (
+        <a key={label} href={href} aria-label={label}
+          rel="noopener noreferrer" target={sameTab ? undefined : "_blank"}>
+          <Icon aria-hidden="true" />
+        </a>
+      ))}
     </div>
 
     </div>
-    </Col>
-    );
-  };
+    </header>
+  );
+};
 
-  export default Placard;
+export default Placard;

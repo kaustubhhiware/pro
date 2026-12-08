@@ -1,34 +1,27 @@
 import React from 'react';
 import './App.css';
-import 'bootstrap/dist/css/bootstrap.min.css';
-import ReactGA from 'react-ga4';
-import { Container, Row } from 'react-bootstrap';
 
 import {Placard, ToggleLang} from './components/placard';
 import Content from './components/content';
-import {ToggleThemes} from './components/themer';
+import {SyncTheme} from './components/themer';
 import Footer from './components/footer';
 
-import {ThemeDefault} from './data/_themes';
 import {Bio, LangDefault} from './data/bio';
 
-ReactGA.initialize(Bio.GATrackingID);
-ReactGA.send({ hitType: "pageview", page: window.location.pathname + window.location.search});
-
 class App extends React.Component {
-  // call the toogleThemes function first time to set things up
+  // sync theme and language labels with the DOM first time
   componentDidMount() {
-    document.documentElement.style.setProperty('--theme-index', (ThemeDefault-1).toString());
     document.documentElement.style.setProperty('--lang-index', (LangDefault-1).toString());
 
-    ToggleThemes();
+    SyncTheme();
     ToggleLang();
-  }
 
-  render() {
     console.log('Easter egg 4/5 - The links light up like a bulb when you hover over them.');
     console.log('Easter egg 5/5 - You have to find that yourself. It\'s different on desktop and mobile.');
     console.log('Once you find it, email me with the title \'Easter egg 5 ?????\' at ', Bio.URLs.Email)
+  }
+
+  render() {
     /*
       You sly dog, you come to the source code, looking for the fifth easter egg ?
       I suppose you deserve to find out.
@@ -39,13 +32,13 @@ class App extends React.Component {
 
     return (
       <div className="App">
-        <Container fluid className="contain">
-          <Row id="superset">
+        <div className="contain">
+          <div id="superset">
               <Placard/>
               <Content/>
-          </Row>
+          </div>
           <Footer/>
-        </Container>
+        </div>
       </div>
     );
   }

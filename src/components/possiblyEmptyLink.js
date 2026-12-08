@@ -1,5 +1,4 @@
 import React from "react";
-import './base.css';
 
 export class PossiblyEmptyLink extends React.Component {
   /*
@@ -24,6 +23,7 @@ export class PossiblyEmptyLink extends React.Component {
       rel="noopener noreferrer"
       className={`${this.props.is_icon ? 'icon-link' : ''}`}
       title={this.props.hover_text || ''}
+      aria-label={this.props.is_icon ? this.props.hover_text : undefined}
       >
       {this.props.text}
       </a>

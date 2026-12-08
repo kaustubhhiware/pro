@@ -2,38 +2,20 @@
   background-color: var(--primary-color);
   color: var(--secondary-color);
   box-shadow: 10px 10px var(--accent-color);
-  
-  padding: 4vh;
-  margin-bottom: 2em;
-}
-@media (min-width: 768px) {
-  .content-card {
-      padding: 6vh 8vh;
-  }
+
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+  margin-bottom: 2rem;
 }
 
 .content-card-title {
-  font-weight: bolder;
-  font-size: 2em;
-  margin-bottom: 1em;
-  margin-left: 0.5em;
-}
-@media (min-width: 768px) {
-  .content-card-title {
-    font-size: 1.5em;
-    margin-top: 0.5em;
-  }
+  margin-bottom: 1.25rem;
+  font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 .content-card-content {
-  line-height: 1.5em;
-  font-size: 1em;
-}
-@media (min-width: 768px) {
-  .content-card-content {
-    font-size: 0.8em;
-    margin-left: 0.5em;
-  }
+  line-height: 1.6;
 }
 
 .content-card-content a {
@@ -42,77 +24,40 @@
 
   border-bottom: 2px solid;
   border-bottom-color: color-mix(in srgb, currentColor 20%, transparent);
-  transition: border-color 0.2s ease;
-
-  &:hover {
-    color: var(--accent-color);
-    border-bottom-color: currentColor;
-  }
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.content-card-subtitle,
-.content-card-subtitle-displaced {
-  font-size: 0.8em;
-  font-style: italic;
-}
-
-.content-card-subtitle {
-  margin-top: 0.7em;
-}
-@media (min-width: 768px) {
-  .content-card-subtitle {
-    font-size: 0.7em;
-  }
-
-  .content-card-subtitle-displaced {
-    margin-left: 1em;
-  }
-}
-
-.content-card a:hover {
+.content-card-content a:hover {
   color: var(--accent-color);
-  border-radius: 0.25em;
-  text-decoration: none;
-}
-@media (min-width: 768px) {
-  .content-card a:hover {
-    line-height: 1;
-  }
+  border-bottom-color: currentColor;
 }
 
-/* small gap line*/
+a.icon-link {
+  margin-left: 0.25rem;
+  border-bottom: 0;
+}
+
+/* small gap line */
 .breather {
-  border-bottom-color: color-mix(in srgb, currentColor 20%, transparent);
-  padding-bottom: 0.5em;
+  margin: 1.25rem 0 1.5rem;
+  border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 }
 
 .talk-filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5em;
-  margin-bottom: 1.2em;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1.5rem;
 }
 
 .talk-filter-btn {
   background: transparent;
   border: 1px solid color-mix(in srgb, var(--secondary-color) 30%, transparent);
-  color: color-mix(in srgb, var(--secondary-color) 40%, transparent);
-  border-radius: 0;
+  color: color-mix(in srgb, var(--secondary-color) 92%, transparent);
   padding: 0.2em 0.8em;
-  cursor: pointer;
-  font-size: 1em;
-  font-family: inherit;
+  font-size: 0.9375rem;
   box-shadow: 3px 3px var(--accent-color);
   transition: background 0.15s, color 0.15s, border-color 0.15s, box-shadow 0.15s;
-}
-
-.talk-filter-btn:focus {
-  outline: none;
-}
-
-.talk-filter-btn:focus-visible {
-  outline: 2px solid var(--accent-color);
-  outline-offset: 2px;
 }
 
 .talk-filter-btn.active {
@@ -148,20 +93,5 @@
 }
 
 #intro-content {
-  margin-bottom: 4vh;
-}
-
-.content-list {
-  margin-bottom: 1.5em;
-}
-
-.content-link {
-  font-size: 0.8em;
-}
-
-a.icon-link {
-  border-bottom: 0;
-  &:hover {
-    border-radius: 0;
-  }
+  margin-bottom: 1rem;
 }
