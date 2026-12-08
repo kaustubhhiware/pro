@@ -1,0 +1,25 @@
+{
+  "volume": 0.5,
+  "pitchVariation": 0.05,
+  "keyReleaseMs": 60,
+  "map": [
+    { "selector": "#themer", "sound": "synth-on" },
+    { "selector": "#lang-switcher", "sound": "hi75-soft" },
+    { "selector": "[data-filter]", "sound": "halo-soft" },
+    { "selector": ".links .btn", "sound": "asus-kbd-soft" },
+    { "selector": ".icon-link", "sound": "uhk-soft" },
+    { "selector": ".row__title a, .row__sub a:not(.icon-link), .lede a, .footer a:not(.tip)", "sound": "asus-kbd-soft" },
+    { "selector": ".footer .tip", "sound": "heated-blanket" }
+  ],
+  "toggle": { "sound": "guitar-toggle-on", "offRate": 0.8 },
+  "whoop": {
+    "selector": ".nav__brand, .nav__links a",
+    "seconds": 0.45,
+    "attackSeconds": 0.08,
+    "toneHz": [260, 800],
+    "noiseHz": [300, 2400],
+    "noiseQ": 1.4,
+    "toneGain": 0.5,
+    "noiseGain": 0.35
+  }
+}

@@ -9,6 +9,7 @@ import { Papers } from './data/papers.js';
 import { Talks } from './data/talks.js';
 import { Themes, SeasonByMonth } from './data/_themes.js';
 import { Icons } from './icons.js';
+import { SPRITE_DATA } from 'button-sounds';
 
 const SRC = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(SRC, '..');
@@ -26,6 +27,9 @@ const DESCRIPTION = `${Bio.FullName} is a Senior Software Engineer at ${EMPLOYER
 const START_YEAR = 2021;
 const RICKROLL_URL = 'https://youtu.be/dQw4w9WgXcQ';
 const BIT_COUNT = 12;
+const BUTTON_SOUNDS_PACKAGE = 'node_modules/button-sounds';
+const SOUNDS_DIR = 'sounds';
+const SOUNDS_FILE = 'data/sounds.json';
 const PROFILE_IMAGE = '/images/profile.webp';
 const PORTRAIT_IMAGE = '/images/profile-cutout.webp';
 const PORTRAIT_SIZE = 800;
@@ -39,6 +43,9 @@ const EASTER_EGG_THEME = 2;
 const EASTER_EGG_LOVE = 3;
 const EASTER_EGG_BUTTONS_TOTAL = 3;
 const EASTER_EGG = (n, of) => `Easter egg! (${n}/${of})`;
+
+const Sounds = JSON.parse(await readFile(path.join(SRC, SOUNDS_FILE), 'utf8'));
+const SOUND_NAMES = [...new Set([...Sounds.map.map((item) => item.sound), Sounds.toggle.sound])];
 
 const esc = (value = '') => String(value)
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -158,6 +165,7 @@ export const renderPage = (css) => {
     names: Bio.Name.map((name) => ({ name: name.Name, code: name.Code, emoji: name.Emoji })),
     email: Bio.URLs.Email,
     analyticsId: Bio.GATrackingID,
+    sound: { ...Sounds, sprites: Object.fromEntries(SOUND_NAMES.map((name) => [name, SPRITE_DATA[name]])) },
   };
   const nextLang = Bio.Name[1];
   const jsonLd = {
@@ -212,6 +220,7 @@ ${PRELOAD_FONTS.map((file) => `<link rel="preload" href="/fonts/${file}" as="fon
     <a href="#work">Work</a><a href="#talks">Talks</a><a href="#publications">Papers</a><a href="#education">Education</a>
   </nav>
   <div class="nav__tools">
+    <button class="icon-btn" id="sound-toggle" type="button" aria-label="Sound" aria-pressed="true"></button>
     <button class="icon-btn tip" id="lang-switcher" type="button" aria-label="Switch name language" data-tip="${EASTER_EGG(EASTER_EGG_LANG, EASTER_EGG_BUTTONS_TOTAL)}">${nextLang.Emoji}</button>
     <button class="icon-btn tip" id="themer" type="button" aria-label="Switch season" data-tip="${EASTER_EGG(EASTER_EGG_THEME, EASTER_EGG_BUTTONS_TOTAL)}"></button>
   </div>
@@ -284,6 +293,15 @@ ${PRELOAD_FONTS.map((file) => `<link rel="preload" href="/fonts/${file}" as="fon
 `;
 };
 
+const copySounds = async (outDir) => {
+  const soundsOut = path.join(outDir, SOUNDS_DIR);
+  await mkdir(soundsOut, { recursive: true });
+  for (const name of SOUND_NAMES) {
+    await cp(path.join(ROOT, BUTTON_SOUNDS_PACKAGE, 'assets', `${name}.mp3`), path.join(soundsOut, `${name}.mp3`));
+  }
+  await cp(path.join(ROOT, BUTTON_SOUNDS_PACKAGE, 'LICENSE'), path.join(soundsOut, 'LICENSE-button-sounds.txt'));
+};
+
 const copyFonts = async (outDir) => {
   const fontsOut = path.join(outDir, 'fonts');
   await mkdir(fontsOut, { recursive: true });
@@ -303,6 +321,7 @@ export const build = async (outDir = path.join(ROOT, 'docs')) => {
   await mkdir(path.join(outDir, 'js'), { recursive: true });
   await cp(PUBLIC_DIR, outDir, { recursive: true });
   await copyFonts(outDir);
+  await copySounds(outDir);
   await cp(path.join(ROOT, 'node_modules/powerglitch/lib/index.esm.js'), path.join(outDir, 'js/powerglitch.js'));
   await cp(path.join(SRC, 'main.js'), path.join(outDir, 'main.js'));
   await writeFile(path.join(outDir, 'index.html'), renderPage(css));
