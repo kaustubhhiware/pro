@@ -74,9 +74,9 @@ code {
 }
 
 [data-theme="fall"] {
-  --primary-color: #86421A;
-  --secondary-color: #F9D87C;
-  --accent-color: #FFBE8A;
+  --primary-color: #FFE3B8;
+  --secondary-color: #2E1405;
+  --accent-color: #842A00;
   --background-image: url(/images/bg/fall.webp);
 }
 
