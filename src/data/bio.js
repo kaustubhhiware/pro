@@ -4,16 +4,19 @@ export const Bio = {
     Name: [
         {
             Lang: "English",
+            Code: "en",
             Name: "Kaustubh Hiware",
             Emoji: "🇬🇧",
         },
         {
             Lang: "Hindi",
+            Code: "hi",
             Name: "कौस्तुभ हिवरे",
             Emoji: "🇮🇳",
         },
         {
             Lang: "Japanese",
+            Code: "ja",
             Name: "ヒワレ　コサトバ",
             Emoji: "🇯🇵",
         }
