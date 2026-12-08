@@ -8,7 +8,7 @@ export const Themes = [
     { Name: "spring", Emoji: "🌸", Tile: "#91123A", Ink: "#3A0A1A", Glyph: "#FFF1F4" },
     { Name: "summer", Emoji: "🏖️", Tile: "#005060", Ink: "#05262B", Glyph: "#E8F5F6" },
     { Name: "fall", Emoji: "🍁", Tile: "#792600", Ink: "#2E1405", Glyph: "#FFE3B8" },
-    { Name: "winter", Emoji: "🌊", Tile: "#1A4A87", Ink: "#0A2638", Glyph: "#F8FAFC" },
+    { Name: "winter", Emoji: "❄️", Tile: "#1A4A87", Ink: "#0A2638", Glyph: "#F8FAFC" },
 ];
 
 // index = month, 0 is January
