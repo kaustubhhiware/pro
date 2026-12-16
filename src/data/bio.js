@@ -32,7 +32,7 @@ export const Bio = {
         Podcast: "https://techculturepodcast.com",
     },
     Intro: [
-        "I'm a Senior Software Engineer at Mercari with an interest in product SaaS businesses.\n",
+        "I'm a Staff Software Engineer at Mercari with an interest in product SaaS businesses.\n",
         "In free time, I go on roadtrips around Japan and take pictures. I find humor in all things.\n", 
     ],
     Erdos: {

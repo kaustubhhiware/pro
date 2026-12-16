@@ -11,6 +11,28 @@ export const Talks = {
     },
     PreviousTalks: [
         {
+            Title: "History of Memes",
+            Venue: "Nerd Nite Tokyo",
+            When: "Dec 2026",
+            Type: "Conference",
+            Description: "A half-serious, half-comedic research presentation about the history of memes, their various forms, purpose and how I see them evolve.",
+            URLs: {
+                Primary: "https://www.meetup.com/tokyo_steam/events/317493834",
+                Slides: "https://kaustubhhiware.github.io/history-of-memes/?utm_source=resume",
+            }
+        },
+        {
+            Title: "Memory Management for Coding Agents",
+            Venue: "AI-Driven Development Meetup, Sapporo",
+            When: "Nov 2026",
+            Type: "Conference",
+            Description: "Spoke about the 4 different types of memory, how to create and update it, and how to build self-learning memory patterns for a knowledge factory.",
+            URLs: {
+                Primary: "https://www.linkedin.com/posts/ofkaus_hackhokkaido-ugcPost-7535971760303718400--CnK",
+                Slides: "https://kaustubhhiware.github.io/memory-management-for-coding-agents/?utm_source=resume",
+            }
+        },
+        {
             Title: "Public Speaking for Developers",
             Venue: "Mercari / MeltingHack",
             When: "Jun 2026",
